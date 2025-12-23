@@ -1,0 +1,150 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f7e0e0; /* Soft pink background */
+    font-family: 'Open Sans', sans-serif;
+    overflow: hidden; /* Prevent scrollbars if card goes slightly off-screen during animation */
+}
+
+.card-container {
+    perspective: 1000px; /* Establishes the 3D space for the flip effect */
+}
+
+.card {
+    width: 350px;
+    height: 450px;
+    position: relative;
+    transform-style: preserve-3d; /* Ensures child elements (front/back) are in 3D space */
+    transition: transform 0.8s; /* Smooth transition for the flip */
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Soft shadow for depth */
+    border-radius: 15px; /* Rounded corners for a softer look */
+}
+
+/* Flip effect when card is "clicked" (hovered for simplicity, can be changed to JS click) */
+.card-container:hover .card {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Hides the back of the element when facing away */
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+.card-front {
+    background-color: #ffcccc; /* Light red/pink */
+    color: #8b0000; /* Dark red text */
+    text-align: center;
+    border: 3px solid #e78d8d;
+}
+
+.card-front h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-front .flip-text {
+    font-size: 0.9em;
+    color: #a05252;
+    margin-top: 10px;
+}
+
+.middle-image {
+  /* Makes the image sit on its own line */
+  display: block; 
+  
+  /* Centers the image horizontally */
+  margin: 20px auto; 
+  
+  /* Ensures the image doesn't overflow on small screens */
+  max-width: 100%; 
+  height: auto;
+  
+  /* Optional: Adds a nice rounded corner */
+  border-radius: 8px; 
+}
+
+.card-back {
+    background-color: #fff; /* White inside */
+    color: #333; /* Dark grey text */
+    transform: rotateY(180deg); /* Starts rotated so it's hidden initially */
+    text-align: center;
+    line-height: 1.6;
+    border: 3px solid #e7e7e7;
+    justify-content: space-around; /* Distribute content vertically */
+}
+
+.card-back .greeting {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2em;
+    margin-bottom: 10px;
+    color: #d64a89; /* A nice shade of pink */
+}
+
+
+.greeting {
+    margin-bottom: 0px;
+}
+
+.card-back .message {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+}
+
+.card-back .signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5em;
+    color: #d64a89;
+    margin-top: 20px;
+}
+
+.card-back .heart {
+    font-size: 2.5em;
+    color: #e91e63; /* Bright pink heart */
+    animation: pulse 1.5s infinite alternate; /* Heartbeat animation */
+    margin-top: 15px;
+}
+
+/* Keyframes for the pulse animation */
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.1);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .card {
+        width: 300px;
+        height: 400px;
+    }
+
+    .card-front h1 {
+        font-size: 3em;
+    }
+
+    .card-back .greeting {
+        font-size: 1.8em;
+    }
+
+    .card-back .message {
+        font-size: 1em;
+    }
+}
