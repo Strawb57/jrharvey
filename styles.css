@@ -14,8 +14,8 @@ body {
 }
 
 .card {
-    width: 350px;
-    height: 450px;
+    width: 450px;
+    height: 550px;
     position: relative;
     transform-style: preserve-3d; /* Ensures child elements (front/back) are in 3D space */
     transition: transform 0.8s; /* Smooth transition for the flip */
